@@ -1,0 +1,22 @@
+<h2>Search Results</h2>
+
+{% if patients %}
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Contact</th>
+    </tr>
+    {% for p in patients %}
+    <tr>
+        <td>{{ p.patient_id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.contact }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No records found.</p>
+{% endif %}

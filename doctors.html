@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(90deg, #0077b6, #0096c7);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #023e8a;
+        margin-bottom: 15px;
+    }
+
+    /* Forms */
+    form {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    form input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    form button {
+        background: #0096c7;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    form button:hover {
+        background: #023e8a;
+        transform: scale(1.05);
+    }
+
+    /* Doctors List */
+    .doctors-list {
+        margin-top: 25px;
+    }
+    .doctors-list ul {
+        list-style: none;
+        padding: 0;
+    }
+    .doctors-list li {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+    }
+    .doctors-list li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .doctor-info {
+        font-size: 1rem;
+        color: #333;
+    }
+    .doctor-id {
+        font-weight: bold;
+        color: #0077b6;
+    }
+    .doctor-specialization {
+        color: #555;
+        font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        background: #0077b6;
+        color: white;
+        padding: 15px;
+        margin-top: 30px;
+        font-size: 0.95rem;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>🩺 Doctor Management</header>
+
+    <div class="container">
+
+        <!-- Add Doctor -->
+        <h2>Add New Doctor</h2>
+        <form action="/add_doctor" method="POST">
+            <input name="name" placeholder="Full Name" required>
+            <input name="specialization" placeholder="Specialization" required>
+            <input name="contact" placeholder="Contact Number" required>
+            <button type="submit">➕ Add Doctor</button>
+        </form>
+
+        <!-- Doctor List -->
+        <div class="doctors-list">
+            <h2>Existing Doctors</h2>
+            <ul>
+                {% for d in doctors %}
+                    <li>
+                        <div class="doctor-info">
+                            <span class="doctor-id">#{{ d.doctor_id }}</span> - 
+                            <strong>{{ d.name }}</strong> 
+                            <span class="doctor-specialization">({{ d.specialization }})</span>  
+                            <br>📞 {{ d.contact }}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2025 Hospital Patient Record System</footer>
+</body>
+</html>

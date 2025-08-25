@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(90deg, #0077b6, #0096c7);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #023e8a;
+        margin-bottom: 15px;
+    }
+
+    /* Forms */
+    form {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    form input, form select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    form button {
+        background: #0096c7;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    form button:hover {
+        background: #023e8a;
+        transform: scale(1.05);
+    }
+
+    /* Appointments List */
+    .appointments-list {
+        margin-top: 25px;
+    }
+    .appointments-list ul {
+        list-style: none;
+        padding: 0;
+    }
+    .appointments-list li {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+    }
+    .appointments-list li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .appointment-info {
+        font-size: 1rem;
+        color: #333;
+    }
+    .appointment-id {
+        font-weight: bold;
+        color: #0077b6;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        background: #0077b6;
+        color: white;
+        padding: 15px;
+        margin-top: 30px;
+        font-size: 0.95rem;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>📅 Appointment Management</header>
+
+    <div class="container">
+
+        <!-- Add Appointment -->
+        <h2>Schedule Appointment</h2>
+        <form action="/add_appointment" method="POST">
+            <label>Patient:</label>
+            <select name="patient" required>
+                {% for p in patients %}
+                <option value="{{ p.patient_id }}">{{ p.name }}</option>   <!-- ✅ fixed -->
+                {% endfor %}
+            </select>
+
+            <label>Doctor:</label>
+            <select name="doctor" required>
+                {% for d in doctors %}
+                <option value="{{ d.doctor_id }}">{{ d.name }}</option>   <!-- ✅ fixed -->
+                {% endfor %}
+            </select>
+
+            <label>Date:</label>
+            <input type="date" name="date" required>
+
+            <label>Time:</label>
+            <input type="time" name="time" required>
+
+            <button type="submit">➕ Schedule Appointment</button>
+        </form>
+
+        <!-- Search Appointment -->
+        <h2>Search Appointment by Date</h2>
+        <form method="GET" action="/search_appointment">
+            <input type="date" name="date" required>
+            <button type="submit">🔍 Search</button>
+        </form>
+
+        <!-- Appointment List -->
+        <div class="appointments-list">
+            <h2>All Appointments</h2>
+            <ul>
+                {% for a in appointments %}
+                    <li>
+                        <div class="appointment-info">
+                            <span class="appointment-id">#{{ a.appointment_id }}</span> -   <!-- ✅ fixed -->
+                            <strong>{{ a.patient }}</strong> with <strong>{{ a.doctor }}</strong>  
+                            <br>📅 {{ a.appointment_date }} 🕒 {{ a.appointment_time }}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2025 Hospital Patient Record System</footer>
+</body>
+
+</html>

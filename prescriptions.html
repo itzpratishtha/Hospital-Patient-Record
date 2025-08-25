@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescriptions</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(90deg, #0077b6, #0096c7);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #023e8a;
+        margin-bottom: 15px;
+    }
+
+    /* Forms */
+    form {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    form input, form select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    form button {
+        background: #0096c7;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    form button:hover {
+        background: #023e8a;
+        transform: scale(1.05);
+    }
+
+    /* Prescriptions List */
+    .prescriptions-list {
+        margin-top: 25px;
+    }
+    .prescriptions-list ul {
+        list-style: none;
+        padding: 0;
+    }
+    .prescriptions-list li {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+    }
+    .prescriptions-list li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .prescription-info {
+        font-size: 1rem;
+        color: #333;
+    }
+    .prescription-id {
+        font-weight: bold;
+        color: #0077b6;
+    }
+    .medicine {
+        font-weight: bold;
+        color: #0096c7;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        background: #0077b6;
+        color: white;
+        padding: 15px;
+        margin-top: 30
+    }
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header>💊 Prescription Management</header>
+
+    <div class="container">
+
+        <!-- Add Prescription -->
+        <h2>Add Prescription</h2>
+        <form action="/add_prescription" method="POST">
+            <label>Appointment:</label>
+            <select name="appointment_id" required>
+                {% for a in appointments %}
+                <option value="{{ a.appointment_id }}">#{{ a.appointment_id }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Medicine:</label>
+            <input name="medicine" placeholder="Enter Medicine" required>
+
+            <label>Notes:</label>
+            <input name="notes" placeholder="Enter Notes (Optional)">
+
+            <button type="submit">➕ Add Prescription</button>
+        </form>
+
+        <!-- Search Prescription -->
+        <h2>Search Prescription by Patient</h2>
+        <form method="GET" action="/search_prescription">
+            <input type="text" name="patient" placeholder="Enter Patient Name" required>
+            <button type="submit">🔍 Search</button>
+        </form>
+
+        <!-- Prescription List -->
+        <div class="prescriptions-list">
+            <h2>Existing Prescriptions</h2>
+            <ul>
+                {% for p in prescriptions %}
+                    <li>
+                        <div class="prescription-info">
+                            <span class="prescription-id">#{{ p.prescription_id }}</span> - 
+                            <strong>{{ p.patient }}</strong> (Dr. {{ p.doctor }})  
+                            <br>💊 <span class="medicine">{{ p.medicine }}</span>  
+                            {% if p.notes %}| 📝 {{ p.notes }}{% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2025 Hospital Patient Record System</footer>
+</body>
+</html>
